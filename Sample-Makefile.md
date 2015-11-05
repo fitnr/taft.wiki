@@ -35,7 +35,6 @@ build/%.html: _content/%.html _helpers/helpers.js _layouts/myLayout.handlebars _
 With this, you can write `make`, and your three pages will be built one at a time. If you change one of the helpers, partials or data files abd run `make` again, you'll get new files. If you change just '_content/ files, only the corresponding file will be rebuilt.
 
 If you have more than a few files, this isn't a good model, since you have to manually add files to the Makefile, and building one file at a time is slow. Here's a task to build all the files at once:
-
 ````make
 .PHONY: build
 build:
@@ -47,3 +46,6 @@ build:
              --dest-dir build \
              '_content/*'
 ````
+
+When `make` is run here, all the `_content` pages will be rebuilt in the `build` directory.
+
