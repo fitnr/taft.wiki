@@ -29,7 +29,7 @@ dest/%.html: content/%.html helpers/helpers.js layouts/myLayout.handlebars data/
 	taft --helper helpers/helpers.js \
              --partial 'partials/*' \
              --layout 'layouts/*' \
-             --default-layout myLayout \
+             --default-layout myLayout.handlebars \
              --data data/data.yaml \
              $< -o $@
 ````
@@ -42,11 +42,11 @@ all:
 	taft --helper helpers/helpers.js \
              --partial 'partials/*' \
              --layout 'layouts/*' \
-             --default-layout myLayout \
-             --data data/data.yaml \
+             --default-layout myLayout.handlebars \
+             --data 'data/*' \
              --dest-dir dest \
              'content/*'
 ````
 
-When `make` is run here, all the `_content` pages will be rebuilt in the `build` directory.
+When `make` is run here, all the `content` pages will be rebuilt in the `dest` directory.
 
