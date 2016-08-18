@@ -41,14 +41,22 @@ And the index file looks something like:
 
 The layout(s) in `layouts` contain headers and footer, which uses the js and css files in `assets`.
 
-The Makefile, which generates everything into a `www` folder. Note that we use [yaml-cat](https://github.com/fitnr/yaml-cat) to generate an intermediary list of post metadata. The Makefile handles checking for new or edited posts for us.
+We'll use a Makefile to generate content and copy assets to a new `www` folder. Note that we use [yaml-cat](https://github.com/fitnr/yaml-cat) to generate an intermediary list of post metadata.
+
+Make is an old-school way to generate files that includes dependency checking – using a Makefile means we'll only generate posts or pages that have changed.
+
+The basic format of a Makefile is:
+````Makefile
+file: dependency
+	command that creates file from dependency
+````
 
 Makefiles, like blogs, are usually written in reverse chronological order.
 ````Makefile
 # We're going to invoke taft a couple of times, here are some general flags.
 TAFTFLAGS = --helper '_helpers/*.js' \
 	--dest-dir $| \
-	--layout '_layouts/*.handlebars' \
+	--layout '_layouts/*.handlebars'
 
 # All the tasks that go into generating the site
 all: pages posts www/assets
