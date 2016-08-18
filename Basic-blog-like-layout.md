@@ -25,7 +25,7 @@ title: Tofu: the bean that thinks its a meat
 date: 2016-01-01
 summary: A post about tofu
 ---
-Lost of tofu here.
+Lots of info about tofu here.
 ```
 
 And the index file looks something like:
